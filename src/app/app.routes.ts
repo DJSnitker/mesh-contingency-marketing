@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AlertsPage } from './pages/alerts-page';
 import { CommandsPage } from './pages/commands-page';
+import { ConsolePage } from './pages/console-page';
 import { HomePage } from './pages/home-page';
 import { SecurityPage } from './pages/security-page';
 import { SetupPage } from './pages/setup-page';
@@ -13,7 +14,7 @@ export const routes: Routes = [
     component: HomePage,
     title: 'Mesh Contingency: weather alerts over MeshCore',
     data: {
-      description: 'National Weather Service alerts for your counties, posted to MeshCore’s Public channel as they’re issued, by a small bot on a Linux computer with a MeshCore radio.',
+      description: 'National Weather Service alerts for your counties, posted to MeshCore’s Public channel as they’re issued, and the weather by direct message, from a small bot on a Linux computer with a MeshCore radio.',
     },
   },
   {
@@ -27,9 +28,17 @@ export const routes: Routes = [
   {
     path: 'commands',
     component: CommandsPage,
-    title: 'Admin commands · Mesh Contingency',
+    title: 'Commands · Mesh Contingency',
     data: {
-      description: 'alert, testalert and help: what a Mesh Contingency node’s admins can send it from their own radios, and how to add an admin.',
+      description: 'wx, the weather and forecast for anyone who messages a Mesh Contingency node, and alert, testalert, advert, status and help for its admins.',
+    },
+  },
+  {
+    path: 'console',
+    component: ConsolePage,
+    title: 'Console · Mesh Contingency',
+    data: {
+      description: 'A read-only page, on the node’s own computer, of everything its MeshCore radio hears: its channels and the direct messages to the node.',
     },
   },
   {
@@ -58,7 +67,6 @@ export const routes: Routes = [
   },
   // Pages from before 1.0, kept so old links still land somewhere useful.
   { path: 'people', redirectTo: 'alerts' },
-  { path: 'console', redirectTo: '' },
   { path: 'app', redirectTo: '' },
   { path: '**', redirectTo: '' },
 ];

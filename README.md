@@ -12,8 +12,8 @@ npm run build      # prerendered pages in dist/mesh-contingency-marketing/browse
   build time to its own `index.html`, so every address works on GitHub Pages and has its own title
   and description for link previews.
 - Shared copy (the channel and admin demos, commands, safeguards, wiki guides, wallpapers) lives in
-  `src/app/content.ts`. It follows mesh-contingency 1.0's README and wiki; the pages from before 1.0
-  (`/console`, `/app`, `/people`) are redirects.
+  `src/app/content.ts`. It follows mesh-contingency 1.4.1's README and wiki; the pages from before 1.0
+  (`/app`, `/people`) are redirects.
 - Brand colors are CSS variables at the top of `src/styles.scss`, taken from
   `docs/branding` in mesh-contingency: `#0D1117`, `#151B23`, `#FF5F1F`, `#38BDF8`, `#F2F5F8`.
 - Logos in `public/branding` are copied from that same folder; re-copy them if the branding changes.

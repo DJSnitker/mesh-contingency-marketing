@@ -104,19 +104,18 @@ admin radio, and test a reboot.</code></pre>
               <span class="n">4</span>
               <h3>Meet it from your radio</h3>
               <p>
-                Two radios can only message each other once each has heard the other’s advert. Advert from
-                your radio, have the node advert, then send it <code>help</code>. Send <code>testalert</code>
-                last: the test message and the counties watched should show on Public. Set
-                <code>[advert] every_hours = 12</code> to have it advert by itself.
+                Two radios can only message each other once each has heard the other’s advert. The node
+                adverts when it starts; advert from your radio, then send it <code>help</code>. Send
+                <code>testalert</code> last: the test message and the counties watched should show on Public.
+                Later, <code>advert</code> makes the node advert again, and
+                <code>[advert] every_hours = 12</code> has it advert by itself.
               </p>
             </div>
             <div class="terminal">
-              <div class="t-bar"><i></i><i></i><i></i><span>advert now</span></div>
-<pre><code>systemctl --user kill --kill-whom=main -s USR1 mesh-contingency
-
-<span class="c"># from your radio, by direct message</span>
+              <div class="t-bar"><i></i><i></i><i></i><span>from your radio</span></div>
+<pre><code><span class="c"># from your radio, by direct message</span>
 help
-<span class="s">→ commands: alert, help, testalert. Send help &lt;command&gt; for usage</span>
+<span class="s">→ commands: help, alert, testalert, advert, status, wx. Send help &lt;command&gt; for usage</span>
 testalert
 <span class="s">→ testalert: posted to Public; next weekly test Wed 5:00PM CST</span></code></pre>
             </div>

@@ -25,6 +25,7 @@ export class App {
   protected readonly nav = [
     { link: '/alerts', label: 'Alerts' },
     { link: '/commands', label: 'Commands' },
+    { link: '/console', label: 'Console' },
     { link: '/security', label: 'Security' },
     { link: '/setup', label: 'Set up' },
     { link: '/wallpapers', label: 'Wallpapers' },
