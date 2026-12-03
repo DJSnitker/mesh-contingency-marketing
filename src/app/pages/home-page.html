@@ -19,13 +19,14 @@
 
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="pulse"></span> New in 1.0.0: <a routerLink="/alerts">weather alerts on the Public channel</a></p>
+      <p class="eyebrow"><span class="pulse"></span> New in 1.4.1: <a routerLink="/commands" fragment="wx"><code>wx</code> with alert end times and the forecast</a></p>
       <h1>Weather alerts. <span>Over the mesh.</span></h1>
       <p class="lede">
         Mesh Contingency is a small bot for a <a [href]="meshcore" target="_blank" rel="noopener">MeshCore</a>
         radio on a Linux computer. It watches the National Weather Service for the counties you list
         and posts each new alert to MeshCore’s Public channel, once, as it’s issued. Nobody joins
-        anything or installs an app: every radio in range already has Public.
+        anything or installs an app: every radio in range already has Public. Anyone can also message it
+        <code>wx</code> and a zipcode for the weather there and the forecast.
       </p>
       <div class="cta">
         <a class="btn" routerLink="/setup">Set up a node <app-icon name="arrow" /></a>

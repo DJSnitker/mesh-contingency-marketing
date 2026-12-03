@@ -1,4 +1,4 @@
-// Site copy and data, taken from the mesh-contingency README and wiki (1.0).
+// Site copy and data, taken from the mesh-contingency README and wiki (1.4.1).
 
 export const REPO_URL = 'https://github.com/DJSnitker/mesh-contingency';
 export const WIKI_URL = `${REPO_URL}/wiki`;
@@ -22,7 +22,7 @@ export const CHANNEL_DEMO: Exchange[] = [
 // An admin's direct messages with the node, from the wiki's Admin Commands page.
 export const ADMIN_DEMO: Exchange[] = [
   { from: 'me', text: 'help' },
-  { from: 'node', text: 'commands: alert, help, testalert. Send help <command> for usage' },
+  { from: 'node', text: 'commands: help, alert, testalert, advert, status, wx. Send help <command> for usage' },
   { from: 'me', text: 'testalert' },
   { from: 'node', text: 'testalert: posted to Public; next weekly test Wed 5:00PM CST' },
   { from: 'me', text: 'alert Shelter open at First Baptist, 5th and Main' },
@@ -56,6 +56,25 @@ export const COMMANDS: Command[] = [
     ],
   },
   {
+    name: 'advert',
+    usage: 'advert [zero]',
+    description: 'Sends a flood advert now, relayed across the mesh, so radios out of direct range learn the node and can message it. Use it after moving the node, or when someone new can’t see it. advert zero reaches only radios in direct range. The node also adverts by itself when it starts.',
+    demo: [
+      { from: 'me', text: 'advert' },
+      { from: 'node', text: 'advert: sent a flood advert' },
+    ],
+  },
+  {
+    name: 'status',
+    usage: 'status',
+    description: 'How the node is doing, in a message or two: the bot’s uptime; the radio’s model, uptime, battery and contacts; the alert channel; the counties watched and when the NWS last answered; the last and next weekly test; and the last flood advert.',
+    demo: [
+      { from: 'me', text: 'status' },
+      { from: 'node', text: 'status: up 2d 1h; radio Node (Heltec V3 v1.9); radio up 1d 2h; battery 4.05V; contacts 86/350; channel Public' },
+      { from: 'node', text: 'alerts 19 counties, checked 4m ago; last test 6d ago; next test Wed 5:00PM CST; last flood advert 30m ago' },
+    ],
+  },
+  {
     name: 'help',
     usage: 'help [command]',
     description: 'Lists the commands you may use, or shows how to use one.',
@@ -65,6 +84,17 @@ export const COMMANDS: Command[] = [
     ],
   },
 ];
+
+// wx, for anyone who messages the node, from the wiki's Admin Commands page (1.4.1).
+export const WX_DEMO: Exchange[] = [
+  { from: 'me', text: 'wx 79601' },
+  { from: 'node', text: '79601 Clear, 0% precip 6h | 55F S14mph 94%RH | Today 76F Mostly Sunny | Tonight 58F Rain Showers' },
+  { from: 'me', text: 'wx Tom Green, TX' },
+  { from: 'node', text: 'Tom Green, TX Cloudy, 0% precip 6h | 61F S14mph G22 82%RH | Today 74F Sunny | Tonight 56F Rain Showers' },
+];
+
+// A wx reply when alerts are out: the forecast is the first thing left out.
+export const WX_STORM = '79601 ALERT: Flash Flood Warning til 6:15PM | Heavy Rain, 0.31in/hr, 90% precip 6h | 68F S25mph G43 90%RH vis 1mi';
 
 export interface PostPart {
   part: string;
@@ -78,6 +108,14 @@ export const POST_PARTS: PostPart[] = [
   { part: 'Severe Thunderstorm Warning', meaning: 'The NWS event.' },
   { part: 'until Tue 6:00PM', meaning: 'When it ends (or expires), in the node’s time zone.' },
   { part: 'Taylor; Jones', meaning: 'The areas the NWS lists, cut short to fit.' },
+];
+
+// What a wx reply holds, in order.
+export const WX_PARTS: PostPart[] = [
+  { part: 'Alerts', meaning: 'Most severe first, each with when it ends: til 6:15PM today, til Wed 6AM on a later day, in the area’s own time.' },
+  { part: 'The sky and rain', meaning: 'The conditions, rain in the last hour (0.31in/hr) and the chance in the next 6 hours.' },
+  { part: 'Now', meaning: 'The temperature, what it feels like when the heat index or wind chill is 3F or more off (feels 17F), wind (S14mph, gusts G22, or calm), humidity (94%RH), and visibility under 3 miles (vis 1mi).' },
+  { part: 'The forecast', meaning: 'The next two periods, such as today and tonight. It’s the first thing left out when the message is full.' },
 ];
 
 export interface Safeguard {
@@ -96,7 +134,7 @@ export const SAFEGUARDS: Safeguard[] = [
   },
   {
     title: 'Quiet to strangers',
-    body: 'Anyone who isn’t an admin gets “unrecognized user or function”, whatever they send. The bot replies only to radios in its radio’s contacts, and in manual-add mode it adds only the admins’ radios.',
+    body: 'Anyone who isn’t an admin gets “unrecognized user or function” for anything but wx, which only reads the weather. The bot replies only to radios in its radio’s contacts, and in manual-add mode it adds only the admins’ radios.',
   },
   {
     title: 'Permissions and rate limits',
@@ -105,6 +143,10 @@ export const SAFEGUARDS: Safeguard[] = [
   {
     title: 'A log that keeps no text',
     body: 'Everything the bot does is in its journal, with names and command names but never what anyone wrote.',
+  },
+  {
+    title: 'A console only for its computer',
+    body: 'The console listens on 127.0.0.1 only, behind a new key at each start kept in a file only you can read. It only reads, and keeps messages in memory, never on disk or in the log.',
   },
   {
     title: 'Never posts twice',
@@ -119,7 +161,7 @@ export interface Guide {
   url: string;
 }
 
-// The wiki's pages for 1.0.
+// The wiki's pages for 1.4.1.
 export const GUIDES: Guide[] = [
   {
     icon: 'terminal',
@@ -136,8 +178,14 @@ export const GUIDES: Guide[] = [
   {
     icon: 'shield',
     title: 'Admin Commands',
-    body: 'alert, testalert and help, adding admins, and who may run what.',
+    body: 'alert, testalert, advert, status, wx and help, adding admins, and who may run what.',
     url: `${WIKI_URL}/Admin-Commands`,
+  },
+  {
+    icon: 'monitor',
+    title: 'Console',
+    body: 'Reading the radio’s channels and the direct messages to the node in a browser on its computer.',
+    url: `${WIKI_URL}/Console`,
   },
   {
     icon: 'sliders',

@@ -26,9 +26,9 @@ export class HomePage {
     {
       link: '/commands',
       icon: 'chat',
-      kicker: 'For the node’s admins',
-      title: 'Admin commands',
-      body: 'alert, testalert and help, by direct message from your own radio, and how to make a radio an admin.',
+      kicker: 'By direct message',
+      title: 'Commands',
+      body: 'wx, the weather and forecast for anyone, and alert, testalert, advert, status and help for admins, by direct message.',
     },
     {
       link: '/security',

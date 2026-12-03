@@ -11,8 +11,9 @@ import { INSTALL_URL, SAFEGUARDS } from '../content';
         <h1>Built to be <span>trusted</span></h1>
         <p class="lede">
           A node that posts to a channel everyone reads has to be sure who may make it speak. Mesh
-          Contingency answers its admins and nobody else, takes its admins only from a file on its own
-          computer, and keeps nobody’s words in its log.
+          Contingency takes commands from its admins and nobody else, answering others only with the
+          weather; takes its admins only from a file on its own computer; and keeps nobody’s words in its
+          log.
         </p>
       </div>
     </header>
