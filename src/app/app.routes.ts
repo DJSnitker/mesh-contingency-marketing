@@ -46,7 +46,7 @@ export const routes: Routes = [
     component: SecurityPage,
     title: 'Security · Mesh Contingency',
     data: {
-      description: 'How a Mesh Contingency node decides who its admins are, answers no one else, and keeps its log free of what anyone wrote.',
+      description: 'How a Mesh Contingency node decides who its admins are, answers no one else, and keeps no record of what anyone wrote.',
     },
   },
   {
@@ -54,7 +54,7 @@ export const routes: Routes = [
     component: SetupPage,
     title: 'Set up a node · Mesh Contingency',
     data: {
-      description: 'Put a Mesh Contingency node on your mesh: a Linux computer, a MeshCore radio on USB, and one command that installs it without sudo.',
+      description: 'Put a Mesh Contingency node on your mesh: a Linux computer, a MeshCore radio on USB, and one command that installs it.',
     },
   },
   {

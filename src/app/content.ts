@@ -40,7 +40,7 @@ export const COMMANDS: Command[] = [
   {
     name: 'alert',
     usage: 'alert <message>',
-    description: 'Posts the message, as typed, to the alert channel (Public unless you pick another). It must fit in one channel message: 133 characters, less the node’s name and “: ”. Too long, and nothing is posted.',
+    description: 'Posts the message, as typed, to the alert channel (Public unless you pick another). It must fit in one channel message; if it’s too long, nothing is posted and the node says so.',
     demo: [
       { from: 'me', text: 'alert Shelter open at First Baptist, 5th and Main' },
       { from: 'node', text: 'alert: posted to Public' },
@@ -58,7 +58,7 @@ export const COMMANDS: Command[] = [
   {
     name: 'advert',
     usage: 'advert [zero]',
-    description: 'Sends a flood advert now, relayed across the mesh, so radios out of direct range learn the node and can message it. Use it after moving the node, or when someone new can’t see it. advert zero reaches only radios in direct range. The node also adverts by itself when it starts.',
+    description: 'Has the node announce itself across the mesh now, so radios farther away find it and can message it. Use it after moving the node, or when someone new can’t see it. advert zero reaches only radios close by. The node also announces itself when it starts.',
     demo: [
       { from: 'me', text: 'advert' },
       { from: 'node', text: 'advert: sent a flood advert' },
@@ -67,7 +67,7 @@ export const COMMANDS: Command[] = [
   {
     name: 'status',
     usage: 'status',
-    description: 'How the node is doing, in a message or two: the bot’s uptime; the radio’s model, uptime, battery and contacts; the alert channel; the counties watched and when the NWS last answered; the last and next weekly test; and the last flood advert.',
+    description: 'How the node is doing, in a message or two: the bot’s uptime; the radio’s model, uptime, battery and contacts; the alert channel; the counties watched and when the Weather Service last answered; the last and next weekly test; and the last flood advert.',
     demo: [
       { from: 'me', text: 'status' },
       { from: 'node', text: 'status: up 2d 1h; radio Node (Heltec V3 v1.9); radio up 1d 2h; battery 4.05V; contacts 86/350; channel Public' },
@@ -105,9 +105,9 @@ export interface PostPart {
 export const POST_PARTS: PostPart[] = [
   { part: 'Hilltop Node:', meaning: 'The node’s radio name, added by MeshCore to every channel message.' },
   { part: 'Taylor, TX', meaning: 'The first of your counties the alert covers.' },
-  { part: 'Severe Thunderstorm Warning', meaning: 'The NWS event.' },
+  { part: 'Severe Thunderstorm Warning', meaning: 'The kind of alert, as the Weather Service names it.' },
   { part: 'until Tue 6:00PM', meaning: 'When it ends (or expires), in the node’s time zone.' },
-  { part: 'Taylor; Jones', meaning: 'The areas the NWS lists, cut short to fit.' },
+  { part: 'Taylor; Jones', meaning: 'The areas it covers, cut short to fit.' },
 ];
 
 // What a wx reply holds, in order.
@@ -126,31 +126,27 @@ export interface Safeguard {
 export const SAFEGUARDS: Safeguard[] = [
   {
     title: 'Checked by full key',
-    body: 'A message carries only a 12-character key prefix, so the node checks the sender’s full 64-character key against its admins. Two contacts sharing an admin’s prefix get no rights.',
+    body: 'Every radio has a unique key. The node checks a sender’s whole key against its admins, so a radio can’t pass for an admin by looking alike.',
   },
   {
-    title: 'Admins only from the file',
-    body: 'Admins are set in config.toml on the node’s computer and nowhere else, never over the mesh, so a lost radio can’t make more. The bot warns if the file isn’t private to you.',
+    title: 'Admins only on the node',
+    body: 'Admins are chosen on the node’s own computer and nowhere else, never over the mesh, so a lost radio can’t make more.',
   },
   {
     title: 'Quiet to strangers',
-    body: 'Anyone who isn’t an admin gets “unrecognized user or function” for anything but wx, which only reads the weather. The bot replies only to radios in its radio’s contacts, and in manual-add mode it adds only the admins’ radios.',
+    body: 'Anyone who isn’t an admin gets “unrecognized user or function” for anything but wx, which only reads the weather. The node replies only to radios it knows.',
   },
   {
     title: 'Permissions and rate limits',
-    body: 'Each command is admin, public or disabled, in one table. How often one radio may run commands is limited per level or per command, so nobody can tie up the node.',
+    body: 'Each command is for admins, for anyone, or off. How often one radio may send commands is limited, so nobody can tie up the node.',
   },
   {
-    title: 'A log that keeps no text',
-    body: 'Everything the bot does is in its journal, with names and command names but never what anyone wrote.',
+    title: 'Records that keep no words',
+    body: 'The node notes what it does, with names and command names, but never what anyone wrote.',
   },
   {
     title: 'A console only for its computer',
-    body: 'The console listens on 127.0.0.1 only, behind a new key at each start kept in a file only you can read. What it sends must come from its own page, and it keeps messages in memory, never on disk or in the log.',
-  },
-  {
-    title: 'Never posts twice',
-    body: 'What has been posted is kept in alerts.json, so a restart repeats nothing, and an alert several counties share is posted once. A filtered-out alert is remembered too, so loosening the filter doesn’t post old ones.',
+    body: 'The console opens only on the node’s own computer, not from the network or the mesh, and never saves the messages it shows.',
   },
 ];
 
