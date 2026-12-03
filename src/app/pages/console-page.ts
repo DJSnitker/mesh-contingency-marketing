@@ -8,29 +8,17 @@ import { Icon } from '../icon';
   imports: [Icon],
   template: `
     <header class="page-hero">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">On the node’s computer</p>
-          <h1>The console: <span>the node’s radio, in a browser</span></h1>
-          <p class="lede">
-            A page in a browser on the node’s own computer for reading and sending the radio’s messages, as
-            the node: every channel on the radio, with the node’s own alert and test posts, the direct
-            messages people send the node, with its replies, and every contact on the radio. Channels and
-            Contacts tabs, search, favorites and sorting work like the MeshCore app.
-          </p>
-          <div class="cta">
-            <a class="btn" [href]="wiki + '/Console'" target="_blank" rel="noopener">Console in the wiki <app-icon name="arrow" /></a>
-          </div>
-        </div>
-        <div class="terminal">
-          <div class="t-bar"><i></i><i></i><i></i><span>config.toml</span></div>
-<pre><code><span class="k">[console]</span>
-enabled = true
-port = 8737    <span class="c"># on 127.0.0.1 only</span>
-
-<span class="c"># then</span>
-systemctl --user restart mesh-contingency
-~/mesh-contingency/.venv/bin/mesh-contingency-console</code></pre>
+      <div class="wrap">
+        <p class="kicker">On the node’s computer</p>
+        <h1>The console: <span>the node’s radio, in a browser</span></h1>
+        <p class="lede">
+          A page in a browser on the node’s own computer for reading and sending the radio’s messages, as
+          the node: every channel on the radio, with the node’s own alert and test posts, the direct
+          messages people send the node, with its replies, and every contact on the radio. Channels and
+          Contacts tabs, search, favorites and sorting work like the MeshCore app.
+        </p>
+        <div class="cta">
+          <a class="btn" [href]="wiki + '/Console'" target="_blank" rel="noopener">Console in the wiki <app-icon name="arrow" /></a>
         </div>
       </div>
     </header>
@@ -39,22 +27,21 @@ systemctl --user restart mesh-contingency
       <div class="wrap split">
         <div>
           <p class="kicker">Open it</p>
-          <h2>One command, on that computer</h2>
+          <h2>Turn it on, then open it</h2>
           <p>
-            It’s off unless <code>config.toml</code> turns it on. After a restart, run
-            <code>mesh-contingency-console</code> as the user the node runs as: it checks the bot answers,
-            then opens the page in your browser. <code>--print</code> shows the link instead.
+            The console is off until you turn it on. Then one command on the node’s computer opens it in
+            your browser; the wiki has the steps.
           </p>
           <p>
             Two tabs, Channels and Contacts, list the conversations on the left, and the one you pick is
-            on the right, with who sent each message, when, how many hops it came over and its signal. It
-            refreshes every few seconds, and each tab shows how many new messages it has.
+            on the right, with who sent each message, when, how far it came and how strong the signal was.
+            It keeps itself up to date, and each tab shows how many new messages it has.
           </p>
         </div>
         <ul class="checks">
-          <li><strong>It starts empty.</strong> It holds what the radio hears from when the bot starts: the newest 200 messages of each conversation, in memory only. A restart forgets them, and nothing is written to disk or the log.</li>
-          <li><strong>Only this computer.</strong> The bot listens on 127.0.0.1 only. Each start makes a new key, and the link with it is in <code>console.url</code>, readable only by you. After a restart, open it again.</li>
-          <li><strong>Only the radio’s channels.</strong> The radio hands over channel messages only for the channels in its slots. Add a channel in the radio’s app to see it.</li>
+          <li><strong>It starts empty.</strong> It shows what the radio hears from when the node starts: the latest messages of each conversation. A restart forgets them, and they’re never saved.</li>
+          <li><strong>Only on that computer.</strong> Nobody else on the network, or on the mesh, can open it.</li>
+          <li><strong>The radio’s own channels.</strong> It shows the channels the radio has. Add a channel in the radio’s app to see it.</li>
         </ul>
       </div>
     </section>
@@ -65,9 +52,8 @@ systemctl --user restart mesh-contingency
           <p class="kicker">New in 1.5.0</p>
           <h2>Send as the node</h2>
           <p>
-            Pick a channel, or a companion radio on the Contacts tab, and type. It goes out from the node as
-            one message; on a channel as <code>&lt;node name&gt;: &lt;text&gt;</code>, like its alerts. A
-            counter shows how much fits.
+            Pick a channel, or someone on the Contacts tab, and type. It goes out from the node as
+            one message, under the node’s name, like its alerts. A counter shows how much fits.
           </p>
           <p>
             Once you’ve messaged someone, what they send back is chat: it shows in the console, and the
@@ -76,10 +62,10 @@ systemctl --user restart mesh-contingency
           </p>
         </div>
         <ul class="checks">
-          <li><strong>See how it went.</strong> A message to a contact is retried until the radio hears an acknowledgement, and shows <code>delivered</code> or <code>not delivered</code>. One on a channel shows <code>sent</code> or <code>not sent</code>.</li>
-          <li><strong>Contacts like the app.</strong> Every contact on the radio, with its kind, when it was last heard and how many hops away. Search by name or key, show one kind or only favorites, and sort by last heard, last message or name.</li>
+          <li><strong>See how it went.</strong> A message to a person is tried again until it gets through, and shows whether it was delivered. One on a channel shows whether it was sent.</li>
+          <li><strong>Contacts like the app.</strong> Every contact on the radio, with its kind, when it was last heard and how many hops away. Search by name, show one kind or only favorites, and sort by last heard, last message or name.</li>
           <li><strong>Favorites first.</strong> Star any contact and it stays at the top of the list. The star is kept on the radio, not in the browser.</li>
-          <li><strong>Nothing said in the log.</strong> The log says where each message went and how long it was, never what it said.</li>
+          <li><strong>Nothing said is kept.</strong> The node’s records note where each message went, never what it said.</li>
         </ul>
       </div>
     </section>

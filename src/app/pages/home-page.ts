@@ -35,14 +35,14 @@ export class HomePage {
       icon: 'shield',
       kicker: 'Built for a shared channel',
       title: 'Security',
-      body: 'Admins by full key and only from the file, silence to everyone else, rate limits, and a log that keeps no text.',
+      body: 'Admins chosen only on the node, silence to everyone else, limits on how often, and records that keep no words.',
     },
     {
       link: '/setup',
       icon: 'terminal',
       kicker: 'Run your own node',
       title: 'Set up a node',
-      body: 'A Linux computer and a MeshCore radio on USB. One command installs it, without sudo, and another checks it.',
+      body: 'A Linux computer and a MeshCore radio on USB. One command installs it, and another checks it.',
     },
   ];
 }

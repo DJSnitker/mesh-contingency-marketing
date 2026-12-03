@@ -35,7 +35,7 @@ import { Icon } from '../icon';
           <h2>One line, made to fit</h2>
           <p>
             Details such as “moving east at 30 mph” don’t fit in a mesh message; they’re at weather.gov. When
-            the NWS updates an alert (a warning extended, say), that’s a new alert, and it’s posted too.
+            the Weather Service updates an alert (a warning extended, say), that’s a new alert, and it’s posted too.
           </p>
         </header>
         <div class="post-line" aria-label="An alert as it shows on the Public channel">
@@ -60,26 +60,15 @@ import { Icon } from '../icon';
           <p class="kicker">Choosing counties</p>
           <h2>Your counties, by name</h2>
           <p>
-            The installer’s first question writes this list; change it in <code>config.toml</code> later
-            and restart the bot.
+            You name the counties when you install the node, and can change them any time. Just the county
+            and state will do, such as Taylor, TX.
           </p>
-          <ul class="checks">
-            <li>Each county is a name and a state: <code>Taylor, TX</code>. <code>Taylor County, TX</code> works too, and a Louisiana parish is <code>Orleans Parish, LA</code>.</li>
-            <li>At startup the bot looks each one up and says what it’s watching. One it can’t look up is logged, and tried again each round: check the spelling.</li>
-            <li>An alert several of your counties share is posted once, named by the first county it covers.</li>
-            <li>What has been posted is kept in <code>alerts.json</code>, so a restart repeats nothing. An empty list turns the alerts off.</li>
-          </ul>
         </div>
-        <div class="terminal">
-          <div class="t-bar"><i></i><i></i><i></i><span>config.toml</span></div>
-<pre><code><span class="k">[alerts]</span>
-counties = [<span class="s">"Taylor, TX"</span>, <span class="s">"Jones, TX"</span>]
-every_minutes = 10   <span class="c"># how often to check; at least 5</span>
-
-<span class="c"># at startup, the log says:</span>
-<span class="c"># Watching NWS alerts for 2 counties</span>
-<span class="c"># (Taylor, TX; Jones, TX) every 10 min to Public.</span></code></pre>
-        </div>
+        <ul class="checks">
+          <li>When it starts, the node checks each county and says which ones it’s watching.</li>
+          <li>An alert several of your counties share is posted once, not once per county.</li>
+          <li>The node remembers what it has posted, so a restart never repeats an alert.</li>
+        </ul>
       </div>
     </section>
 
@@ -87,27 +76,17 @@ every_minutes = 10   <span class="c"># how often to check; at least 5</span>
       <div class="wrap split">
         <div>
           <p class="kicker">Posting only some alerts</p>
-          <h2>A filter, if you want one</h2>
+          <h2>Every alert, or only the serious ones</h2>
           <p>
-            With no filter, every alert for your counties is posted, advisories and statements included.
-            To post fewer, filter by the NWS’s own severity, by event name, or both.
+            Out of the box, every alert for your counties is posted, advisories and statements included. To
+            post fewer, keep only the most severe, or only the kinds you name, such as tornado and flash
+            flood warnings.
           </p>
-          <ul class="checks">
-            <li><code>severity</code> takes Extreme, Severe, Moderate, Minor or Unknown. Tornado and severe thunderstorm warnings are usually Severe or Extreme; most advisories are Moderate or Minor.</li>
-            <li><code>events</code> takes event names as the NWS writes them, in any case.</li>
-            <li>An alert must pass every filter you set.</li>
-            <li>A filtered-out alert is still remembered, so loosening the filter later doesn’t post old ones.</li>
-          </ul>
         </div>
-        <div class="terminal">
-          <div class="t-bar"><i></i><i></i><i></i><span>config.toml</span></div>
-<pre><code><span class="k">[alerts]</span>
-counties = [<span class="s">"Taylor, TX"</span>, <span class="s">"Jones, TX"</span>]
-severity = [<span class="s">"Extreme"</span>, <span class="s">"Severe"</span>]
-<span class="c"># events = ["Tornado Warning",</span>
-<span class="c">#           "Severe Thunderstorm Warning",</span>
-<span class="c">#           "Flash Flood Warning"]</span></code></pre>
-        </div>
+        <ul class="checks">
+          <li>Severity is the Weather Service’s own: tornado and severe thunderstorm warnings rank high, most advisories low.</li>
+          <li>An alert left out is still remembered, so loosening the filter later doesn’t post old ones.</li>
+        </ul>
       </div>
     </section>
 
@@ -117,23 +96,16 @@ severity = [<span class="s">"Extreme"</span>, <span class="s">"Severe"</span>]
           <p class="kicker">The weekly test</p>
           <h2>So people know it works</h2>
           <p>
-            Once a week the node posts a test message, then the counties it watches. An admin can post the
-            same test any time with <a routerLink="/commands" fragment="testalert"><code>testalert</code></a>.
+            Once a week, at a time you choose, the node posts a short test message, then the counties it
+            watches. An admin can post the same test any time with
+            <a routerLink="/commands" fragment="testalert"><code>testalert</code></a>.
           </p>
-          <ul class="checks">
-            <li>It stays at the same local time across daylight saving.</li>
-            <li>If the bot isn’t running at that time, that week’s test is skipped.</li>
-            <li>A message of your own must fit in one channel message with the node’s name; one that’s too long stops the bot at startup, saying how much room there is.</li>
-          </ul>
         </div>
-        <div class="terminal">
-          <div class="t-bar"><i></i><i></i><i></i><span>config.toml</span></div>
-<pre><code><span class="k">[alert_test]</span>
-weekly = <span class="s">"Wednesday 17:00"</span>      <span class="c"># or "Wed 5:00PM"</span>
-timezone = <span class="s">"America/Chicago"</span>    <span class="c"># defaults to the computer's</span>
-<span class="c"># message = "TEST: this is a test of the weather</span>
-<span class="c">#   alerts on this channel. No action needed."</span></code></pre>
-        </div>
+        <ul class="checks">
+          <li>It keeps the same local time across daylight saving.</li>
+          <li>You can word the test message yourself.</li>
+          <li>If the node is off at test time, that week’s test is skipped.</li>
+        </ul>
       </div>
     </section>
 
@@ -143,25 +115,23 @@ timezone = <span class="s">"America/Chicago"</span>    <span class="c"># default
           <p class="kicker">The channel</p>
           <h2>Public, or one you pick</h2>
           <p>
-            The alerts, <code>alert</code>, <code>testalert</code> and the weekly test all go to the same
-            channel. The bot finds it by its key, in whatever slot it’s in on the node’s radio.
+            The alerts, the weekly test and admins’ own posts all go to the same channel.
           </p>
         </header>
         <ul class="safeguards">
           <li>
             <h3>Public, the default</h3>
             <p>
-              Every MeshCore radio starts with it, with the same key, so anyone in range reads what the
-              node posts. Public is never added or changed; a radio without it posts nothing, and the bot
-              says so at startup.
+              Every MeshCore radio starts with the Public channel, so anyone in range reads what the node
+              posts, with nothing to join.
             </p>
           </li>
           <li>
-            <h3>A hashtag channel</h3>
+            <h3>A channel of your own</h3>
             <p>
-              Set <code>channel = "#wx-test"</code> under <code>[alerts]</code> to try the node out without
-              posting to everyone, or for a group that wants its own. Join the same channel on your own
-              radio to see the posts. One the node’s radio doesn’t have is added to its first empty slot.
+              Post to a hashtag channel instead, such as #wx-test, to try the node out without posting to
+              everyone, or for a group that wants its own. Join the same channel on your radio to see the
+              posts.
             </p>
           </li>
         </ul>

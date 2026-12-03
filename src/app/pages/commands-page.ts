@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChatDemo } from '../chat-demo';
-import { ADMIN_DEMO, COMMANDS, REPO_URL, WIKI_URL, WX_DEMO, WX_PARTS, WX_STORM } from '../content';
+import { ADMIN_DEMO, COMMANDS, WIKI_URL, WX_DEMO, WX_PARTS, WX_STORM } from '../content';
 import { Icon } from '../icon';
 
 @Component({
@@ -34,13 +34,13 @@ import { Icon } from '../icon';
           <p class="kicker">For anyone · more in 1.4.1</p>
           <h2><code>wx</code>: the weather there, by message</h2>
           <p>
-            Anyone who messages the node <code>wx</code> and a zipcode (<code>wx 79601</code>), a county
-            (<code>wx Taylor, TX</code>) or an NWS county code (<code>wx TXC441</code>) gets the weather
-            there now and what’s coming, in one message. It needs the node’s internet, not theirs.
+            Anyone who messages the node <code>wx</code> and a zipcode (<code>wx 79601</code>) or a county
+            (<code>wx Taylor, TX</code>) gets the weather there now and what’s coming, in one message. The
+            node does the looking up, so they need no internet of their own.
           </p>
           <p class="fine">
-            Only radios in the node’s contacts get a reply. In the example config anyone may run it, since
-            it only reads the weather.
+            Anyone the node knows can use it, since it only reads the weather. Their radio needs to be
+            among the node’s contacts to get a reply.
           </p>
         </div>
         <app-chat-demo [exchanges]="wx" title="Hilltop Node" subtitle="direct message · anyone" />
@@ -101,78 +101,27 @@ import { Icon } from '../icon';
     <section id="admins" class="section">
       <div class="wrap split">
         <div>
-          <p class="kicker">Adding an admin</p>
-          <h2>A radio’s full key, in the config</h2>
-          <ol class="numbered">
-            <li><strong>Find the key.</strong> In the MeshCore app on the admin’s radio, share the contact to see it: 64 hex digits. The short 12-character prefix isn’t accepted, since another radio could copy it.</li>
-            <li><strong>Add it</strong> to <code>[admins]</code> in <code>config.toml</code>. The installer’s second question writes the first one.</li>
-            <li><strong>Restart</strong> the bot.</li>
-            <li><strong>Advert from that radio</strong>, so the node has it as a contact.</li>
-          </ol>
-          <p class="fine">
-            Admins can only be changed in this file, never over the mesh, so a lost radio can’t make more.
-          </p>
-        </div>
-        <div class="terminal">
-          <div class="t-bar"><i></i><i></i><i></i><span>config.toml</span></div>
-<pre><code><span class="k">[admins]</span>
-keys = [<span class="s">"&lt;first admin's key&gt;"</span>, <span class="s">"&lt;second admin's key&gt;"</span>]
-
-<span class="c"># then</span>
-systemctl --user restart mesh-contingency</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section id="permissions" class="section alt">
-      <div class="wrap split">
-        <div>
           <p class="kicker">Who may run what</p>
-          <h2>Admin, public or disabled</h2>
+          <h2>Admins are chosen on the node itself</h2>
           <p>
-            Each command has one permission. Making <code>help</code> public lets anyone see what the node
-            has; making <code>alert</code> public lets anyone post to Public through the node, so don’t.
-            <code>wx</code> only reads the weather, so it’s public in the example.
-            How often one radio may run commands is limited per level in <code>[limits]</code>
-            (<code>public_rate = "10/hour"</code> and <code>admin_rate = "none"</code> by default), or per
-            command with <code>rate = "5/hour"</code>.
-          </p>
-        </div>
-        <div class="terminal">
-          <div class="t-bar"><i></i><i></i><i></i><span>config.toml</span></div>
-<pre><code><span class="k">[commands]</span>
-help      = {{ '{' }} permission = <span class="s">"admin"</span> {{ '}' }}
-alert     = {{ '{' }} permission = <span class="s">"admin"</span> {{ '}' }}
-testalert = {{ '{' }} permission = <span class="s">"admin"</span> {{ '}' }}
-advert    = {{ '{' }} permission = <span class="s">"admin"</span> {{ '}' }}
-status    = {{ '{' }} permission = <span class="s">"admin"</span> {{ '}' }}
-wx        = {{ '{' }} permission = <span class="s">"public"</span> {{ '}' }}</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section id="your-own" class="section">
-      <div class="wrap">
-        <div class="head">
-          <p class="kicker">Commands of your own</p>
-          <h2>Built on mesh-commands</h2>
-          <p>
-            The commands run on <code>mesh-commands</code>, a small library in the repo with no imports from
-            Mesh Contingency. Write a command against it, then name it in <code>config.toml</code> with
-            <code>handler = "module:attr"</code>, or register it under the
-            <code>mesh_contingency.commands</code> entry point group.
+            An admin is a radio, named on the node’s own computer, never over the mesh, so a lost radio
+            can’t make more. You become the first admin when you install the node.
           </p>
           <div class="cta">
-            <a class="btn btn-ghost" [href]="library" target="_blank" rel="noopener">The library’s README <app-icon name="arrow" /></a>
+            <a class="btn btn-ghost" [href]="wiki + '/Admin-Commands#adding-an-admin'" target="_blank" rel="noopener">Adding an admin <app-icon name="arrow" /></a>
           </div>
         </div>
+        <ul class="checks">
+          <li>Each command can be for admins, for anyone, or turned off.</li>
+          <li>Out of the box, <code>wx</code> is for anyone and the rest are for admins. Keep <code>alert</code> for admins, or anyone could post to Public as the node.</li>
+          <li>How often one radio may send commands is limited, so nobody can tie up the node.</li>
+        </ul>
       </div>
     </section>
   `,
 })
 export class CommandsPage {
   protected readonly wiki = WIKI_URL;
-  protected readonly library = `${REPO_URL}/blob/main/packages/mesh-commands/README.md`;
   protected readonly commands = COMMANDS;
   protected readonly demo = ADMIN_DEMO;
   protected readonly wx = WX_DEMO;
