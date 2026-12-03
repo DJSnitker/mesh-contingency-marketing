@@ -38,7 +38,7 @@ export const routes: Routes = [
     component: ConsolePage,
     title: 'Console · Mesh Contingency',
     data: {
-      description: 'A read-only page, on the node’s own computer, of everything its MeshCore radio hears: its channels and the direct messages to the node.',
+      description: 'A page on the node’s own computer to read and send its MeshCore radio’s messages as the node: its channels, direct messages and contacts, with favorites.',
     },
   },
   {

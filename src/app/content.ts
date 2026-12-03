@@ -1,4 +1,4 @@
-// Site copy and data, taken from the mesh-contingency README and wiki (1.4.1).
+// Site copy and data, taken from the mesh-contingency README and wiki (1.5.0).
 
 export const REPO_URL = 'https://github.com/DJSnitker/mesh-contingency';
 export const WIKI_URL = `${REPO_URL}/wiki`;
@@ -146,7 +146,7 @@ export const SAFEGUARDS: Safeguard[] = [
   },
   {
     title: 'A console only for its computer',
-    body: 'The console listens on 127.0.0.1 only, behind a new key at each start kept in a file only you can read. It only reads, and keeps messages in memory, never on disk or in the log.',
+    body: 'The console listens on 127.0.0.1 only, behind a new key at each start kept in a file only you can read. What it sends must come from its own page, and it keeps messages in memory, never on disk or in the log.',
   },
   {
     title: 'Never posts twice',
@@ -161,7 +161,7 @@ export interface Guide {
   url: string;
 }
 
-// The wiki's pages for 1.4.1.
+// The wiki's pages for 1.5.0.
 export const GUIDES: Guide[] = [
   {
     icon: 'terminal',
@@ -184,7 +184,7 @@ export const GUIDES: Guide[] = [
   {
     icon: 'monitor',
     title: 'Console',
-    body: 'Reading the radio’s channels and the direct messages to the node in a browser on its computer.',
+    body: 'Reading and sending the radio’s messages, contacts and favorites, in a browser on the node’s computer.',
     url: `${WIKI_URL}/Console`,
   },
   {
