@@ -19,8 +19,8 @@ import { Icon } from '../icon';
           for the weather, and keeps track of radios that check in. Here’s how to reach it and use it.
         </p>
         <div class="cta">
-          <a class="btn" href="#connect">Connect to it <app-icon name="arrow" /></a>
-          <a class="btn btn-ghost" href="#checkin">Check in</a>
+          <a class="btn" routerLink="/abi" fragment="connect">Connect to it <app-icon name="arrow" /></a>
+          <a class="btn btn-ghost" routerLink="/abi" fragment="checkin">Check in</a>
         </div>
       </div>
     </header>
