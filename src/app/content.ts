@@ -1,4 +1,4 @@
-// Site copy and data, taken from the mesh-contingency README and wiki (1.5.0).
+// Site copy and data, taken from the mesh-contingency README and wiki (1.6.0).
 
 export const REPO_URL = 'https://github.com/DJSnitker/mesh-contingency';
 export const WIKI_URL = `${REPO_URL}/wiki`;
@@ -146,7 +146,7 @@ export const SAFEGUARDS: Safeguard[] = [
   },
   {
     title: 'A console only for its computer',
-    body: 'The console opens only on the node’s own computer, not from the network or the mesh, and never saves the messages it shows.',
+    body: 'The console opens only on the node’s own computer, not from the network or the mesh, and never saves the messages it shows. Check-ins stay on that computer, and the records never say where anyone was.',
   },
 ];
 
@@ -157,7 +157,7 @@ export interface Guide {
   url: string;
 }
 
-// The wiki's pages for 1.5.0.
+// The wiki's pages for 1.6.0.
 export const GUIDES: Guide[] = [
   {
     icon: 'terminal',
@@ -180,7 +180,7 @@ export const GUIDES: Guide[] = [
   {
     icon: 'monitor',
     title: 'Console',
-    body: 'Reading and sending the radio’s messages, contacts and favorites, in a browser on the node’s computer.',
+    body: 'Messages, contacts, the node’s commands, the radio’s settings, and check-ins on a map, in a browser on the node’s computer.',
     url: `${WIKI_URL}/Console`,
   },
   {
