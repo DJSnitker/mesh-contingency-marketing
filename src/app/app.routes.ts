@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AbiPage } from './pages/abi-page';
 import { AlertsPage } from './pages/alerts-page';
 import { CommandsPage } from './pages/commands-page';
 import { ConsolePage } from './pages/console-page';
@@ -15,6 +16,14 @@ export const routes: Routes = [
     title: 'Mesh Contingency: weather alerts over MeshCore',
     data: {
       description: 'National Weather Service alerts for your counties, posted to MeshCore’s Public channel as they’re issued, and the weather by direct message, from a small bot on a Linux computer with a MeshCore radio.',
+    },
+  },
+  {
+    path: 'abi',
+    component: AbiPage,
+    title: 'Abilene, Texas: abi-contingency · Mesh Contingency',
+    data: {
+      description: 'How to connect to abi-contingency, the Mesh Contingency node on the Abilene, Texas MeshCore mesh: weather alerts for the Big Country, the weather by direct message, and check-ins.',
     },
   },
   {
