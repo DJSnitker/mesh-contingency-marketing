@@ -44,5 +44,12 @@ export class HomePage {
       title: 'Set up a node',
       body: 'A Linux computer and a MeshCore radio on USB. One command installs it, and another checks it.',
     },
+    {
+      link: '/abi',
+      icon: 'radio',
+      kicker: 'In use in Abilene, Texas',
+      title: 'The Abilene node',
+      body: 'abi-contingency on the Abilene mesh: how to reach it, the alerts it posts for the Big Country, the weather by message, and check-ins.',
+    },
   ];
 }
