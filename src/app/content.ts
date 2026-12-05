@@ -216,3 +216,25 @@ export const WALLPAPERS = [
     single: true,
   },
 ];
+
+// The Abilene, Texas node, for its own page at /abi: what its config.toml sets.
+export const ABI_NODE = {
+  name: 'abi-contingency',
+  radio: { frequency: '910.525 MHz', bandwidth: '62.5 kHz', sf: '7', cr: '5' },
+  advertHours: 12,
+  alertMinutes: 10,
+  alertChannel: 'Public',
+  weeklyTest: 'Wednesday at 5:00 PM Central',
+  checkinChannel: '#contingency-comm',
+  publicRate: '10 requests an hour',
+  counties: [
+    'Taylor', 'Brown', 'Callahan', 'Coleman', 'Comanche', 'Eastland', 'Fisher', 'Haskell', 'Jones', 'Kent',
+    'Knox', 'Mitchell', 'Nolan', 'Runnels', 'Scurry', 'Shackelford', 'Stephens', 'Stonewall', 'Throckmorton',
+  ],
+  demo: [
+    { from: 'me', text: 'wx 79601' },
+    { from: 'node', text: '79601 Clear, 0% precip 6h | 55F S14mph 94%RH | Today 76F Mostly Sunny | Tonight 58F Rain Showers' },
+    { from: 'me', text: 'forecast 79601' },
+    { from: 'node', text: '79601 Fri 72/48 Sunny | Sat 75/50 Mostly Sunny | Sun 68/45 Showers & T-storms 60%' },
+  ] as Exchange[],
+};

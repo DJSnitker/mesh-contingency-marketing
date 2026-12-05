@@ -28,6 +28,7 @@ export class App {
     { link: '/console', label: 'Console' },
     { link: '/security', label: 'Security' },
     { link: '/setup', label: 'Set up' },
+    { link: '/abi', label: 'Abilene' },
     { link: '/wallpapers', label: 'Wallpapers' },
   ];
 
