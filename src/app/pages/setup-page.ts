@@ -91,7 +91,7 @@ admin radio, and test a reboot.</code></pre>
             <div class="terminal">
               <div class="t-bar"><i></i><i></i><i></i><span>from your radio</span></div>
 <pre><code>help
-<span class="s">→ commands: help, alert, testalert, advert, status, wx. Send help &lt;command&gt; for usage</span>
+<span class="s">→ commands: help, alert, testalert, advert, status, wx, forecast, verse, shutdown. Send help &lt;command&gt; for usage</span>
 testalert
 <span class="s">→ testalert: posted to Public; next weekly test Wed 5:00PM CST</span></code></pre>
             </div>
@@ -111,7 +111,7 @@ testalert
         </div>
         <ul class="checks">
           <li><strong>Update</strong> by running the install command again. It moves to the newest release and never asks questions or touches your settings.</li>
-          <li><strong>Watch</strong> what the node does in its records, with names and command names but never anyone’s words.</li>
+          <li><strong>Watch</strong> what the node does in its records, with names and command names.</li>
           <li><strong>Remove it</strong> by turning off its service and deleting its folder.</li>
         </ul>
       </div>

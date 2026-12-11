@@ -1,4 +1,4 @@
-// Site copy and data, taken from the mesh-contingency README and wiki (1.6.0).
+// Site copy and data, taken from the mesh-contingency README and wiki (1.7.0).
 
 export const REPO_URL = 'https://github.com/DJSnitker/mesh-contingency';
 export const WIKI_URL = `${REPO_URL}/wiki`;
@@ -22,7 +22,7 @@ export const CHANNEL_DEMO: Exchange[] = [
 // An admin's direct messages with the node, from the wiki's Admin Commands page.
 export const ADMIN_DEMO: Exchange[] = [
   { from: 'me', text: 'help' },
-  { from: 'node', text: 'commands: help, alert, testalert, advert, status, wx. Send help <command> for usage' },
+  { from: 'node', text: 'commands: help, alert, testalert, advert, status, wx, forecast, verse, shutdown. Send help <command> for usage' },
   { from: 'me', text: 'testalert' },
   { from: 'node', text: 'testalert: posted to Public; next weekly test Wed 5:00PM CST' },
   { from: 'me', text: 'alert Shelter open at First Baptist, 5th and Main' },
@@ -75,6 +75,15 @@ export const COMMANDS: Command[] = [
     ],
   },
   {
+    name: 'shutdown',
+    usage: 'shutdown confirm',
+    description: 'Stops the bot from your radio: no alerts and no replies until it’s started again at its own computer, or that computer reboots. The computer and radio stay on. Nothing sent over the mesh can start it again, so shutdown alone only says what it would do.',
+    demo: [
+      { from: 'me', text: 'shutdown confirm' },
+      { from: 'node', text: 'shutdown: stopping. No alerts until the bot is started at its computer' },
+    ],
+  },
+  {
     name: 'help',
     usage: 'help [command]',
     description: 'Lists the commands you may use, or shows how to use one.',
@@ -95,6 +104,20 @@ export const WX_DEMO: Exchange[] = [
 
 // A wx reply when alerts are out: the forecast is the first thing left out.
 export const WX_STORM = '79601 ALERT: Flash Flood Warning til 6:15PM | Heavy Rain, 0.31in/hr, 90% precip 6h | 68F S25mph G43 90%RH vis 1mi';
+
+// forecast, for anyone, from the wiki's Admin Commands page (1.7.0).
+export const FORECAST_DEMO: Exchange[] = [
+  { from: 'me', text: 'forecast 79601' },
+  { from: 'node', text: '79601 Fri 72/48 Sunny | Sat 75/50 Mostly Sunny | Sun 68/45 Showers & T-storms 60% | Mon 70/47 Partly Cloudy | Tue 73/52 Sunny' },
+];
+
+// verse, for anyone, as the bot replies (Berean Standard Bible, public domain).
+export const VERSE_DEMO: Exchange[] = [
+  { from: 'me', text: 'verse ps 34:18' },
+  { from: 'node', text: 'Psalm 34:18 The LORD is near to the brokenhearted; He saves the contrite in spirit.' },
+  { from: 'me', text: 'verse ps 46:1' },
+  { from: 'node', text: 'Psalm 46:1 God is our refuge and strength, an ever-present help in times of trouble.' },
+];
 
 export interface PostPart {
   part: string;
@@ -134,19 +157,19 @@ export const SAFEGUARDS: Safeguard[] = [
   },
   {
     title: 'Quiet to strangers',
-    body: 'Anyone who isn’t an admin gets “unrecognized user or function” for anything but wx, which only reads the weather. The node replies only to radios it knows.',
+    body: 'Anyone who isn’t an admin gets “unrecognized user or function” for anything but wx, forecast and verse, which only look things up. The node replies only to radios it knows.',
   },
   {
     title: 'Permissions and rate limits',
     body: 'Each command is for admins, for anyone, or off. How often one radio may send commands is limited, so nobody can tie up the node.',
   },
   {
-    title: 'Records that keep no words',
-    body: 'The node notes what it does, with names and command names, but never what anyone wrote.',
+    title: 'Records stay on the node',
+    body: 'The node notes what it does, with names and command names, on its own computer.',
   },
   {
     title: 'A console only for its computer',
-    body: 'The console opens only on the node’s own computer, not from the network or the mesh, and never saves the messages it shows. Check-ins stay on that computer, and the records never say where anyone was.',
+    body: 'The console opens only on the node’s own computer, not from the network or the mesh. Check-ins stay on that computer, and the records never say where anyone was.',
   },
 ];
 
@@ -157,7 +180,7 @@ export interface Guide {
   url: string;
 }
 
-// The wiki's pages for 1.6.0.
+// The wiki's pages for 1.7.0.
 export const GUIDES: Guide[] = [
   {
     icon: 'terminal',
@@ -174,7 +197,7 @@ export const GUIDES: Guide[] = [
   {
     icon: 'shield',
     title: 'Admin Commands',
-    body: 'alert, testalert, advert, status, wx and help, adding admins, and who may run what.',
+    body: 'alert, testalert, advert, status, shutdown and help, wx, forecast and verse for anyone, adding admins, and who may run what.',
     url: `${WIKI_URL}/Admin-Commands`,
   },
   {

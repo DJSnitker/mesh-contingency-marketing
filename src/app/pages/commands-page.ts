@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChatDemo } from '../chat-demo';
-import { ADMIN_DEMO, COMMANDS, WIKI_URL, WX_DEMO, WX_PARTS, WX_STORM } from '../content';
+import { ADMIN_DEMO, COMMANDS, FORECAST_DEMO, VERSE_DEMO, WIKI_URL, WX_DEMO, WX_PARTS, WX_STORM } from '../content';
 import { Icon } from '../icon';
 
 @Component({
@@ -13,10 +13,12 @@ import { Icon } from '../icon';
       <div class="wrap split">
         <div>
           <p class="kicker">Commands</p>
-          <h1>Weather for anyone, <span>the rest for admins</span></h1>
+          <h1>A simple command structure <span>for any role</span></h1>
           <p class="lede">
             The node answers direct messages, sent from the MeshCore app like any other message:
-            <a routerLink="/commands" fragment="wx"><code>wx</code></a> from anyone, and the admin commands from its admins. Anything
+            <a routerLink="/commands" fragment="wx"><code>wx</code></a>,
+            <a routerLink="/commands" fragment="forecast"><code>forecast</code></a> and
+            <a routerLink="/commands" fragment="verse"><code>verse</code></a> from anyone, and the admin commands from its admins. Anything
             else gets <code>unrecognized user or function</code>.
           </p>
           <div class="cta">
@@ -31,7 +33,7 @@ import { Icon } from '../icon';
     <section id="wx" class="section alt">
       <div class="wrap split">
         <div>
-          <p class="kicker">For anyone · more in 1.4.1</p>
+          <p class="kicker">For anyone</p>
           <h2><code>wx</code>: the weather there, by message</h2>
           <p>
             Anyone who messages the node <code>wx</code> and a zipcode (<code>wx 79601</code>) or a county
@@ -74,11 +76,52 @@ import { Icon } from '../icon';
       </div>
     </section>
 
+    <section id="forecast" class="section alt">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">For anyone · new in 1.7.0</p>
+          <h2><code>forecast</code>: the next 5 days</h2>
+          <p>
+            Message the node <code>forecast</code> and a zipcode or a county for the Weather Service’s
+            next 5 days: each day’s high and the low that night, the sky, and the chance of rain when
+            it’s 20% or more. Most days it all fits in one message.
+          </p>
+        </div>
+        <app-chat-demo [exchanges]="forecast" title="Hilltop Node" subtitle="direct message · anyone" />
+      </div>
+    </section>
+
+    <section id="verse" class="section">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">For anyone · new in 1.7.0</p>
+          <h2><code>verse</code>: comfort, over the mesh</h2>
+          <p>
+            In disaster response, comfort and spiritual care are often missed. People who have lost a
+            home, or can’t reach someone they love, need more than a weather report, and so do the people
+            helping them.
+          </p>
+          <p>
+            <code>verse</code> adds a layer for that. A chaplain can look up a passage to read with a
+            family, a counselor can share one with someone who finds strength in it, and anyone can ask
+            for one on their own.
+          </p>
+          <ul class="checks">
+            <li><strong>No internet needed.</strong> The whole Berean Standard Bible comes with the node, so it still answers when the internet is down.</li>
+            <li><strong>The verse of the day.</strong> Send <code>verse</code> alone for one of 237 well-known verses, the same for everyone that day.</li>
+            <li><strong>Any verse, or a few.</strong> Send <code>verse john 3:16</code> or <code>verse ps 23:1-3</code>; short names like <code>jn 3:16</code> work too. Long passages come as numbered messages.</li>
+            <li><strong>Only when asked.</strong> The reply goes to the person who asked, by direct message. The node never posts verses to a channel.</li>
+          </ul>
+        </div>
+        <app-chat-demo [exchanges]="verse" title="Hilltop Node" subtitle="direct message · anyone" />
+      </div>
+    </section>
+
     <section id="admin" class="section alt">
       <div class="wrap">
         <header class="head">
           <p class="kicker">For the node’s admins</p>
-          <h2>Post, test, advert and check on it</h2>
+          <h2>Post, test, advert, check on it and stop it</h2>
         </header>
         <ul class="commands">
           @for (c of commands; track c.name) {
@@ -113,7 +156,8 @@ import { Icon } from '../icon';
         </div>
         <ul class="checks">
           <li>Each command can be for admins, for anyone, or turned off.</li>
-          <li>Out of the box, <code>wx</code> is for anyone and the rest are for admins. Keep <code>alert</code> for admins, or anyone could post to Public as the node.</li>
+          <li>Out of the box, <code>wx</code>, <code>forecast</code> and <code>verse</code> are for anyone and the rest are for admins. Keep <code>alert</code> for admins, or anyone could post to Public as the node.</li>
+          <li>Updating a node from before 1.7.0? The new commands stay off until you turn them on; the <a [href]="wiki + '/Admin-Commands#forecast'" target="_blank" rel="noopener">wiki shows how</a>.</li>
           <li>How often one radio may send commands is limited, so nobody can tie up the node.</li>
         </ul>
       </div>
@@ -125,6 +169,8 @@ export class CommandsPage {
   protected readonly commands = COMMANDS;
   protected readonly demo = ADMIN_DEMO;
   protected readonly wx = WX_DEMO;
+  protected readonly forecast = FORECAST_DEMO;
+  protected readonly verse = VERSE_DEMO;
   protected readonly wxStorm = WX_STORM;
   protected readonly wxParts = WX_PARTS;
 }

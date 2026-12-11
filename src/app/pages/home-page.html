@@ -1,118 +1,171 @@
-<section class="hero">
-  <svg class="mesh-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g class="links">
-      <path d="M80 140 L260 90 L420 210 L300 330 L80 140 M260 90 L520 60 L420 210 L640 260 M300 330 L180 480 L380 560 L300 330 M380 560 L560 470 L640 260 M560 470 L760 560 L900 420 L640 260 L860 160 L1040 110 L1120 300 L900 420 M860 160 L1120 300 M760 560 L1000 620 L1120 300 M520 60 L860 160" />
-    </g>
-    <g class="nodes">
-      <circle cx="80" cy="140" r="4" /><circle cx="260" cy="90" r="5" /><circle cx="420" cy="210" r="4" />
-      <circle cx="300" cy="330" r="5" /><circle cx="520" cy="60" r="4" /><circle cx="180" cy="480" r="4" />
-      <circle cx="380" cy="560" r="5" /><circle cx="560" cy="470" r="4" /><circle cx="760" cy="560" r="4" />
-      <circle cx="900" cy="420" r="5" /><circle cx="860" cy="160" r="4" />
-      <circle cx="1120" cy="300" r="4" /><circle cx="1000" cy="620" r="4" />
-    </g>
-    <g class="hub">
-      <circle class="ping" cx="1040" cy="110" r="10" />
-      <circle class="ping p2" cx="1040" cy="110" r="10" />
-      <circle cx="1040" cy="110" r="8" />
-    </g>
-  </svg>
-
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="pulse"></span> New in 1.6.0: <a routerLink="/console" fragment="radio">run the whole node from the console, with check-ins on a map</a></p>
-      <h1>Weather alerts. <span>Over the mesh.</span></h1>
-      <p class="lede">
-        Mesh Contingency is a small bot for a <a [href]="meshcore" target="_blank" rel="noopener">MeshCore</a>
-        radio on a Linux computer. It watches the National Weather Service for the counties you list
-        and posts each new alert to MeshCore’s Public channel, once, as it’s issued. Nobody joins
-        anything or installs an app: every radio in range already has Public. Anyone can also message it
-        <code>wx</code> and a zipcode for the weather there and the forecast.
-      </p>
-      <div class="cta">
-        <a class="btn" routerLink="/setup">Set up a node <app-icon name="arrow" /></a>
-        <a class="btn btn-ghost" routerLink="/alerts"><app-icon name="weather" /> How the alerts work</a>
-      </div>
-      <ul class="facts">
-        <li><strong>1</strong> command to install</li>
-        <li><strong>10</strong> minutes between checks</li>
-        <li><strong>0</strong> apps for listeners</li>
-      </ul>
+<section class="carousel" #carousel aria-label="About Mesh Contingency">
+  <div class="wrap carousel-bar">
+    <div class="carousel-tabs" role="tablist" aria-label="Sections" (keydown)="onKey($event)">
+      @for (s of slides; track s.id) {
+        <button
+          type="button"
+          role="tab"
+          [id]="'tab-' + s.id"
+          [attr.aria-controls]="'slide-' + s.id"
+          [attr.aria-selected]="active() === $index"
+          [tabIndex]="active() === $index ? 0 : -1"
+          (click)="go($index)"
+        >{{ s.label }}</button>
+      }
     </div>
-    <app-chat-demo [exchanges]="channel" title="Public" subtitle="channel · every radio in range" />
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="wrap">
-    <header class="head">
-      <p class="kicker">How it works</p>
-      <h2>From the Weather Service to every radio</h2>
-      <p>
-        A computer with a MeshCore radio plugged in runs the node. Every 10 minutes it asks the
-        National Weather Service about your counties, and posts what’s new to the Public channel, where any
-        radio in range reads it, even ones with no internet and no phone signal. An alert several
-        counties share is posted once, and a restart never repeats one.
-      </p>
-    </header>
-    <div class="flow" role="img" aria-label="The National Weather Service's alerts reach the node over the internet, and the node posts them over the mesh to the Public channel, where every radio in range reads them.">
-      <div class="station">
-        <span class="s-icon"><app-icon name="weather" /></span>
-        <strong>The Weather Service</strong>
-        <small>Alerts for your counties</small>
-      </div>
-      <div class="hop sky"><span></span><small>internet</small></div>
-      <div class="station core">
-        <img src="branding/mesh-contingency-mark.svg" alt="" width="54" height="59" />
-        <strong>Your node</strong>
-        <small>Linux computer + MeshCore radio</small>
-      </div>
-      <div class="hop"><span></span><small>mesh hops</small></div>
-      <div class="station">
-        <span class="s-icon"><app-icon name="radio" /></span>
-        <strong>Every radio</strong>
-        <small>On the Public channel, in range</small>
-      </div>
+    <div class="carousel-arrows">
+      <button type="button" class="prev" aria-label="Previous section" [disabled]="active() === 0" (click)="go(active() - 1)"><app-icon name="arrow" /></button>
+      <button type="button" aria-label="Next section" [disabled]="active() === slides.length - 1" (click)="go(active() + 1)"><app-icon name="arrow" /></button>
     </div>
   </div>
-</section>
+  <div class="carousel-track" #track (scroll)="onScroll()">
 
-<section class="section">
-  <div class="wrap">
-    <header class="head">
-      <p class="kicker">Explore</p>
-      <h2>Everything there is to it</h2>
-    </header>
-    <ul class="paths">
-      @for (p of paths; track p.link) {
-        <li>
-          <a [routerLink]="p.link">
-            <span class="f-icon"><app-icon [name]="p.icon" /></span>
-            <small>{{ p.kicker }}</small>
-            <h3>{{ p.title }} <app-icon name="arrow" /></h3>
-            <p>{{ p.body }}</p>
-          </a>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
+    <div class="slide hero" id="slide-overview" role="tabpanel" aria-labelledby="tab-overview" [inert]="active() !== 0">
+      <svg class="mesh-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="links">
+          <path d="M80 140 L260 90 L420 210 L300 330 L80 140 M260 90 L520 60 L420 210 L640 260 M300 330 L180 480 L380 560 L300 330 M380 560 L560 470 L640 260 M560 470 L760 560 L900 420 L640 260 L860 160 L1040 110 L1120 300 L900 420 M860 160 L1120 300 M760 560 L1000 620 L1120 300 M520 60 L860 160" />
+        </g>
+        <g class="nodes">
+          <circle cx="80" cy="140" r="4" /><circle cx="260" cy="90" r="5" /><circle cx="420" cy="210" r="4" />
+          <circle cx="300" cy="330" r="5" /><circle cx="520" cy="60" r="4" /><circle cx="180" cy="480" r="4" />
+          <circle cx="380" cy="560" r="5" /><circle cx="560" cy="470" r="4" /><circle cx="760" cy="560" r="4" />
+          <circle cx="900" cy="420" r="5" /><circle cx="860" cy="160" r="4" />
+          <circle cx="1120" cy="300" r="4" /><circle cx="1000" cy="620" r="4" />
+        </g>
+        <g class="hub">
+          <circle class="ping" cx="1040" cy="110" r="10" />
+          <circle class="ping p2" cx="1040" cy="110" r="10" />
+          <circle cx="1040" cy="110" r="8" />
+        </g>
+      </svg>
 
-<section class="section alt">
-  <div class="wrap">
-    <header class="head">
-      <p class="kicker">Documentation</p>
-      <h2>The manual lives in the wiki</h2>
-    </header>
-    <ul class="guides">
-      @for (g of guides; track g.title) {
-        <li>
-          <a [href]="g.url" target="_blank" rel="noopener">
-            <span class="f-icon"><app-icon [name]="g.icon" /></span>
-            <h3>{{ g.title }} <app-icon name="arrow" /></h3>
-            <p>{{ g.body }}</p>
-          </a>
-        </li>
-      }
-    </ul>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span> New in 1.7.0: <a routerLink="/commands" fragment="verse">Bible verses for comfort, and a 5-day forecast</a></p>
+          <h1>Weather alerts. <span>Over the mesh.</span></h1>
+          <p class="lede">
+            A small bot for a <a [href]="meshcore" target="_blank" rel="noopener">MeshCore</a> radio on a Linux
+            computer. It posts National Weather Service alerts for your counties to the Public channel, which
+            every radio in range already has: nothing to join or install. Anyone can message it
+            <code>wx</code> for the weather, <code>forecast</code> for the next 5 days, or <code>verse</code>
+            for a Bible verse.
+          </p>
+          <div class="cta">
+            <a class="btn" routerLink="/setup">Set up a node <app-icon name="arrow" /></a>
+            <a class="btn btn-ghost" routerLink="/alerts"><app-icon name="weather" /> How the alerts work</a>
+            <a class="btn btn-ghost" [href]="repo" target="_blank" rel="noopener"><app-icon name="github" /> GitHub</a>
+          </div>
+          <ul class="facts">
+            <li><strong>1</strong> command to install</li>
+            <li><strong>10</strong> minutes between checks</li>
+            <li><strong>0</strong> apps for listeners</li>
+          </ul>
+        </div>
+        <app-chat-demo [exchanges]="channel" title="Public" subtitle="channel · every radio in range" />
+      </div>
+    </div>
+
+    <div class="slide" id="slide-how" role="tabpanel" aria-labelledby="tab-how" [inert]="active() !== 1">
+      <div class="wrap">
+        <header class="head">
+          <p class="kicker">How it works</p>
+          <h2>From the National Weather Service to the Mesh</h2>
+          <p>
+            A computer with a MeshCore radio plugged in runs the node. Every 10 minutes it asks the
+            National Weather Service about your counties, and posts what’s new to the Public channel, where any
+            radio in range reads it, even ones with no internet and no phone signal. An alert several
+            counties share is posted once, and a restart never repeats one.
+          </p>
+        </header>
+        <div class="flow" role="img" aria-label="The National Weather Service's alerts reach the node over the internet, and the node posts them over the mesh to the Public channel, where every radio in range reads them.">
+          <div class="station">
+            <span class="s-icon"><app-icon name="weather" /></span>
+            <strong>The Weather Service</strong>
+            <small>Alerts for your counties</small>
+          </div>
+          <div class="hop sky"><span></span><small>internet</small></div>
+          <div class="station core">
+            <img src="branding/mesh-contingency-mark.svg" alt="" width="54" height="59" />
+            <strong>Your node</strong>
+            <small>Linux computer + MeshCore radio</small>
+          </div>
+          <div class="hop"><span></span><small>mesh hops</small></div>
+          <div class="station">
+            <span class="s-icon"><app-icon name="radio" /></span>
+            <strong>Every radio</strong>
+            <small>On the Public channel, in range</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="slide-comfort" role="tabpanel" aria-labelledby="tab-comfort" [inert]="active() !== 2">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">New in 1.7.0</p>
+          <h2>Comfort, when it’s needed most</h2>
+          <p>
+            Disaster response plans for power, water and shelter. Comfort and spiritual care are often
+            missed. <code>verse</code> adds that layer: anyone the node knows can message it for a Bible
+            verse, and chaplains and counselors can use it in their work with survivors and responders.
+          </p>
+          <p>
+            The whole <a href="https://berean.bible/" target="_blank" rel="noopener">Berean Standard Bible</a>
+            is stored offline on the node’s own computer, so it works when the internet doesn’t. It’s in the
+            public domain, free for anyone to use and share.
+          </p>
+          <div class="cta">
+            <a class="btn btn-ghost" routerLink="/commands" fragment="verse"><app-icon name="book" /> How verse works</a>
+          </div>
+          <p class="fine">
+            Scripture is from the Holy Bible, Berean Standard Bible (BSB), produced in cooperation with Bible
+            Hub, Discovery Bible, OpenBible.com and the Berean Bible Translation Committee, and
+            <a href="https://berean.bible/terms.htm" target="_blank" rel="noopener">dedicated to the public domain</a>.
+          </p>
+        </div>
+        <app-chat-demo [exchanges]="verse" title="Hilltop Node" subtitle="direct message · anyone" />
+      </div>
+    </div>
+
+    <div class="slide" id="slide-explore" role="tabpanel" aria-labelledby="tab-explore" [inert]="active() !== 3">
+      <div class="wrap">
+        <header class="head">
+          <p class="kicker">Explore</p>
+          <h2>Everything there is to it</h2>
+        </header>
+        <ul class="paths">
+          @for (p of paths; track p.link) {
+            <li>
+              <a [routerLink]="p.link">
+                <span class="f-icon"><app-icon [name]="p.icon" /></span>
+                <small>{{ p.kicker }}</small>
+                <h3>{{ p.title }} <app-icon name="arrow" /></h3>
+                <p>{{ p.body }}</p>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide" id="slide-docs" role="tabpanel" aria-labelledby="tab-docs" [inert]="active() !== 4">
+      <div class="wrap">
+        <header class="head">
+          <p class="kicker">Documentation</p>
+          <h2>The manual lives in the wiki</h2>
+        </header>
+        <ul class="guides">
+          @for (g of guides; track g.title) {
+            <li>
+              <a [href]="g.url" target="_blank" rel="noopener">
+                <span class="f-icon"><app-icon [name]="g.icon" /></span>
+                <h3>{{ g.title }} <app-icon name="arrow" /></h3>
+                <p>{{ g.body }}</p>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
   </div>
 </section>

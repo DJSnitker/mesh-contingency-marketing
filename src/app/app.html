@@ -21,27 +21,13 @@
         </a>
       }
       <a class="btn btn-sm" [href]="wiki" target="_blank" rel="noopener">Docs</a>
+      <a class="btn btn-sm btn-ghost" [href]="'mailto:' + email">More Info</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <router-outlet />
-
-  <section class="closing">
-    <div class="wrap">
-      <img src="branding/mesh-contingency-lockup.svg" alt="Mesh Contingency" width="560" height="199" />
-      <p>Weather alerts over MeshCore.</p>
-      <div class="cta">
-        <a class="btn" routerLink="/setup">Set up a node <app-icon name="arrow" /></a>
-        <a class="btn btn-ghost" [href]="repo" target="_blank" rel="noopener"><app-icon name="github" /> GitHub</a>
-      </div>
-      <p class="contact">
-        Want more information? Email
-        <a [href]="'mailto:' + email">{{ email }}</a>
-      </p>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">

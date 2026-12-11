@@ -12,7 +12,7 @@ import { SAFEGUARDS } from '../content';
         <p class="lede">
           A node that posts to a channel everyone reads has to be sure who may make it speak. Mesh
           Contingency takes commands from its admins and nobody else, answering others only with the
-          weather. Its admins are chosen on its own computer, and it keeps no record of anyone’s words.
+          weather or a Bible verse. Its admins are chosen on its own computer, and its records stay there.
         </p>
       </div>
     </header>
@@ -58,9 +58,10 @@ import { SAFEGUARDS } from '../content';
           <p class="kicker">On the air</p>
           <h2>Public means public</h2>
           <p>
-            Everything the node posts goes to a channel: Public, which every MeshCore radio has, or a
-            hashtag channel anyone who knows its name can join. An admin’s <code>alert</code> goes out as
-            typed, as the node, to all of them.
+            The node’s automated messages either go to a channel or reply to a user’s message. Anything on
+            a channel can be read by everyone on it: Public, which every MeshCore radio has, or a hashtag
+            channel anyone who knows its name can join. An admin’s <code>alert</code> goes to the alert
+            channel as typed, as the node.
           </p>
         </header>
       </div>
