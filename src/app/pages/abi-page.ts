@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChatDemo } from '../chat-demo';
-import { ABI_NODE } from '../content';
+import { ABI_NODE, VERSE_DEMO } from '../content';
 import { Icon } from '../icon';
 
 @Component({
@@ -16,7 +16,7 @@ import { Icon } from '../icon';
         <p class="lede">
           A Mesh Contingency node on the Abilene MeshCore mesh. It posts National Weather Service alerts
           for Taylor County and the {{ node.counties.length - 1 }} counties around it, answers anyone who asks
-          for the weather, and keeps track of radios that check in. Here’s how to reach it and use it.
+          for the weather or a Bible verse, and keeps track of radios that check in. Here’s how to reach it and use it.
         </p>
         <div class="cta">
           <a class="btn" routerLink="/abi" fragment="connect">Connect to it <app-icon name="arrow" /></a>
@@ -98,7 +98,31 @@ import { Icon } from '../icon';
       </div>
     </section>
 
-    <section id="checkin" class="section">
+    <section id="verse" class="section">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Comfort</p>
+          <h2>A Bible verse, when it’s needed</h2>
+          <p>
+            In a disaster, comfort and spiritual care are often missed. Message
+            <code>{{ node.name }}</code> with <code>verse</code> for a Bible verse, for yourself or for
+            someone you’re with. Chaplains and counselors can use it in their work, too.
+          </p>
+          <ul class="checks">
+            <li><code>verse</code>: the verse of the day</li>
+            <li><code>verse ps 46:1</code>: a verse you choose</li>
+            <li><code>verse ps 23:1-3</code>: a few verses together</li>
+          </ul>
+          <p class="fine">
+            The whole Bible is on the node’s computer, so this works even when the internet is down.
+            More in <a routerLink="/commands" fragment="verse">Commands</a>.
+          </p>
+        </div>
+        <app-chat-demo [exchanges]="verse" [title]="node.name" subtitle="direct message · anyone" />
+      </div>
+    </section>
+
+    <section id="checkin" class="section alt">
       <div class="wrap split">
         <div>
           <p class="kicker">Check-ins</p>
@@ -125,14 +149,14 @@ import { Icon } from '../icon';
       </div>
     </section>
 
-    <section id="privacy" class="section alt">
+    <section id="privacy" class="section">
       <div class="wrap">
         <header class="head">
           <p class="kicker">Good to know</p>
           <h2>What the node keeps</h2>
           <p>
-            The node keeps no record of what anyone wrote to it. Only its admins can make it post an alert;
-            everyone else gets the weather. <a routerLink="/security">How it decides who’s who</a>.
+            The node’s records stay on its own computer. Only its admins can make it post an alert;
+            everyone else gets the weather or a Bible verse. <a routerLink="/security">How it decides who’s who</a>.
           </p>
           <p>
             Want a node like this for your own area? <a routerLink="/setup">Set one up</a>.
@@ -166,4 +190,5 @@ import { Icon } from '../icon';
 export class AbiPage {
   protected readonly node = ABI_NODE;
   protected readonly demo = ABI_NODE.demo;
+  protected readonly verse = VERSE_DEMO;
 }

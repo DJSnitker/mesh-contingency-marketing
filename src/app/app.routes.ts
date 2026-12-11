@@ -15,7 +15,7 @@ export const routes: Routes = [
     component: HomePage,
     title: 'Mesh Contingency: weather alerts over MeshCore',
     data: {
-      description: 'National Weather Service alerts for your counties, posted to MeshCore’s Public channel as they’re issued, and the weather by direct message, from a small bot on a Linux computer with a MeshCore radio.',
+      description: 'National Weather Service alerts for your counties, posted to MeshCore’s Public channel as they’re issued, and the weather or a Bible verse by direct message, from a small bot on a Linux computer with a MeshCore radio.',
     },
   },
   {
@@ -23,7 +23,7 @@ export const routes: Routes = [
     component: AbiPage,
     title: 'Abilene, Texas: abi-contingency · Mesh Contingency',
     data: {
-      description: 'How to connect to abi-contingency, the Mesh Contingency node on the Abilene, Texas MeshCore mesh: weather alerts for the Big Country, the weather by direct message, and check-ins.',
+      description: 'How to connect to abi-contingency, the Mesh Contingency node on the Abilene, Texas MeshCore mesh: weather alerts for the Big Country, the weather and Bible verses by direct message, and check-ins.',
     },
   },
   {
@@ -39,7 +39,7 @@ export const routes: Routes = [
     component: CommandsPage,
     title: 'Commands · Mesh Contingency',
     data: {
-      description: 'wx, the weather and forecast for anyone who messages a Mesh Contingency node, and alert, testalert, advert, status and help for its admins.',
+      description: 'The weather, a 5-day forecast and Bible verses for anyone who messages a Mesh Contingency node, and alert, testalert, advert, status, shutdown and help for its admins.',
     },
   },
   {
@@ -55,7 +55,7 @@ export const routes: Routes = [
     component: SecurityPage,
     title: 'Security · Mesh Contingency',
     data: {
-      description: 'How a Mesh Contingency node decides who its admins are, answers no one else, and keeps no record of what anyone wrote.',
+      description: 'How a Mesh Contingency node decides who its admins are, limits what everyone else can do, and keeps its records on its own computer.',
     },
   },
   {

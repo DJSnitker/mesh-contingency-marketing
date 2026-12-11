@@ -8,17 +8,27 @@ import { Icon } from '../icon';
   imports: [Icon],
   template: `
     <header class="page-hero">
-      <div class="wrap">
-        <p class="kicker">On the node’s computer</p>
-        <h1>The console: <span>the whole node, in a browser</span></h1>
-        <p class="lede">
-          A page in a browser on the node’s own computer. Read and send the radio’s messages as the node,
-          run the node’s commands with a click, change the radio’s settings, and see on a map where radios
-          last checked in. Most of what the MeshCore app does for the radio, without picking up a phone.
-        </p>
-        <div class="cta">
-          <a class="btn" [href]="wiki + '/Console'" target="_blank" rel="noopener">Console in the wiki <app-icon name="arrow" /></a>
+      <div class="wrap split">
+        <div>
+          <p class="kicker">On the node’s computer</p>
+          <h1>Manage the node <span>on a full size screen</span></h1>
+          <p class="lede">
+            A page in a browser on the node’s own computer. Read and send the radio’s messages as the node,
+            run the node’s commands with a click, change the radio’s settings, and see on a map where radios
+            last checked in. Most of what the MeshCore app does for the radio, without picking up a phone.
+          </p>
+          <div class="cta">
+            <a class="btn" [href]="wiki + '/Console'" target="_blank" rel="noopener">Console in the wiki <app-icon name="arrow" /></a>
+          </div>
         </div>
+        <figure class="shot">
+          <img
+            src="screenshots/console-map.webp"
+            width="1048"
+            height="726"
+            alt="The console’s Map tab: outlines of 19 counties around Abilene, Texas, with their towns and highways"
+          />
+        </figure>
       </div>
     </header>
 
@@ -38,7 +48,7 @@ import { Icon } from '../icon';
           </p>
         </div>
         <ul class="checks">
-          <li><strong>It starts empty.</strong> It shows what the radio hears from when the node starts: the latest messages of each conversation. A restart forgets them, and they’re never saved.</li>
+          <li><strong>It starts empty.</strong> It shows what the radio hears from when the node starts: the latest messages of each conversation. A restart starts it fresh.</li>
           <li><strong>Only on that computer.</strong> Nobody else on the network, or on the mesh, can open it.</li>
           <li><strong>Nothing to install.</strong> It comes with the node, and works in any browser on that computer.</li>
         </ul>
@@ -63,8 +73,6 @@ import { Icon } from '../icon';
         <ul class="checks">
           <li><strong>See how it went.</strong> A message to a person is tried again until it gets through, and shows whether it was delivered. One on a channel shows whether it was sent.</li>
           <li><strong>Contacts like the app.</strong> Every contact on the radio, with its kind, when it was last heard and how many hops away. Search by name, show one kind or only favorites, and sort by last heard, last message or name.</li>
-          <li><strong>Room servers too.</strong> Log in to a room server and its posts show with who wrote each one. Type to post in the room.</li>
-          <li><strong>Nothing said is kept.</strong> The node’s records note where each message went, never what it said.</li>
         </ul>
       </div>
     </section>
