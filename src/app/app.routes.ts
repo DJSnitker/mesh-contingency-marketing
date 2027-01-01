@@ -39,7 +39,7 @@ export const routes: Routes = [
     component: CommandsPage,
     title: 'Commands · Mesh Contingency',
     data: {
-      description: 'The weather, a 5-day forecast and Bible verses for anyone who messages a Mesh Contingency node, and alert, testalert, advert, status, shutdown and help for its admins.',
+      description: 'The weather, a 5-day forecast and Bible verses for anyone who messages a Mesh Contingency node, and alert, testalert, advert, status, internet, shutdown and help for its admins.',
     },
   },
   {
@@ -47,7 +47,7 @@ export const routes: Routes = [
     component: ConsolePage,
     title: 'Console · Mesh Contingency',
     data: {
-      description: 'A page on the node’s own computer to run the whole node: send its MeshCore radio’s messages, run its commands, change the radio’s settings, and see check-ins on an offline map.',
+      description: 'A page on the node’s own computer to run the whole node: send its MeshCore radio’s messages, run its commands, change the radio’s settings, keep team channels, and see check-ins on an offline map.',
     },
   },
   {

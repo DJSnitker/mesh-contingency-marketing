@@ -91,7 +91,7 @@ admin radio, and test a reboot.</code></pre>
             <div class="terminal">
               <div class="t-bar"><i></i><i></i><i></i><span>from your radio</span></div>
 <pre><code>help
-<span class="s">→ commands: help, alert, testalert, advert, status, wx, forecast, verse, shutdown. Send help &lt;command&gt; for usage</span>
+<span class="s">→ commands: help, alert, testalert, advert, status, internet, wx, forecast, verse, shutdown. Send help &lt;command&gt; for usage</span>
 testalert
 <span class="s">→ testalert: posted to Public; next weekly test Wed 5:00PM CST</span></code></pre>
             </div>
@@ -104,15 +104,17 @@ testalert
       <div class="wrap split">
         <div>
           <p class="kicker">Day to day</p>
-          <h2>Update, watch, remove</h2>
+          <h2>Start, stop, watch, update</h2>
           <p>
-            Once it’s running, the node looks after itself. The wiki has the commands for each of these.
+            Once it’s running, the node looks after itself: if the radio restarts or comes unplugged, it
+            connects again by itself. The wiki has more on each of these.
           </p>
         </div>
         <ul class="checks">
+          <li><strong>Start and stop</strong> it with <code>meshup</code> and <code>meshdown</code>, typed on its computer. Stopping it frees the radio for the MeshCore app; no alerts are posted until you start it again.</li>
+          <li><strong>Watch</strong> what the node does with <code>meshlog</code>: names and command names, as they happen.</li>
           <li><strong>Update</strong> by running the install command again. It moves to the newest release and never asks questions or touches your settings.</li>
-          <li><strong>Watch</strong> what the node does in its records, with names and command names.</li>
-          <li><strong>Remove it</strong> by turning off its service and deleting its folder.</li>
+          <li><strong>Remove it</strong> by turning off its service and deleting its folder. If you keep team channels, copy their record first.</li>
         </ul>
       </div>
     </section>

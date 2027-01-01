@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChatDemo } from '../chat-demo';
-import { CHANNEL_DEMO, POST_PARTS, WIKI_URL } from '../content';
+import { CHANNEL_DEMO, INTERNET_DEMO, POST_PARTS, WIKI_URL } from '../content';
 import { Icon } from '../icon';
 
 @Component({
@@ -141,10 +141,36 @@ import { Icon } from '../icon';
         </p>
       </div>
     </section>
+
+    <section id="internet" class="section">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">New in 1.10</p>
+          <h2>If the node’s internet goes down</h2>
+          <p>
+            People listening need no internet, but the node does, to hear from the Weather Service. It
+            checks its connection when it starts and every hour. If it’s down, the node messages its
+            admins over the mesh, and again when it’s back.
+          </p>
+          <p>
+            An admin can try to fix it from their radio:
+            <a routerLink="/commands" fragment="internet"><code>internet reset</code></a> takes the
+            connection down and back up.
+          </p>
+          <ul class="checks">
+            <li><strong>One message an outage.</strong> Admins hear when it goes down and when it’s back, not every hour in between.</li>
+            <li><strong>On by itself.</strong> The check needs no setting up, and you can turn it off.</li>
+            <li><strong>Not a cure for everything.</strong> A reset can’t restart your router or fix your provider’s outage.</li>
+          </ul>
+        </div>
+        <app-chat-demo [exchanges]="internet" title="Hilltop Node" subtitle="direct message · admins" />
+      </div>
+    </section>
   `,
 })
 export class AlertsPage {
   protected readonly wiki = WIKI_URL;
   protected readonly channel = CHANNEL_DEMO;
+  protected readonly internet = INTERNET_DEMO;
   protected readonly parts = POST_PARTS;
 }

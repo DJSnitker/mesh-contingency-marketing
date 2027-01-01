@@ -30,7 +30,7 @@ export class HomePage {
       icon: 'chat',
       kicker: 'By direct message',
       title: 'Commands',
-      body: 'The weather, a 5-day forecast and Bible verses for anyone, and alert, testalert, advert, status, shutdown and help for admins.',
+      body: 'The weather, a 5-day forecast and Bible verses for anyone, and alert, testalert, advert, status, internet, shutdown and help for admins.',
     },
     {
       link: '/security',
