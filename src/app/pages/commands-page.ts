@@ -79,7 +79,7 @@ import { Icon } from '../icon';
     <section id="forecast" class="section alt">
       <div class="wrap split">
         <div>
-          <p class="kicker">For anyone · new in 1.7.0</p>
+          <p class="kicker">For anyone</p>
           <h2><code>forecast</code>: the next 5 days</h2>
           <p>
             Message the node <code>forecast</code> and a zipcode or a county for the Weather Service’s
@@ -94,7 +94,7 @@ import { Icon } from '../icon';
     <section id="verse" class="section">
       <div class="wrap split">
         <div>
-          <p class="kicker">For anyone · new in 1.7.0</p>
+          <p class="kicker">For anyone</p>
           <h2><code>verse</code>: comfort, over the mesh</h2>
           <p>
             In disaster response, comfort and spiritual care are often missed. People who have lost a
@@ -157,7 +157,7 @@ import { Icon } from '../icon';
         <ul class="checks">
           <li>Each command can be for admins, for anyone, or turned off.</li>
           <li>Out of the box, <code>wx</code>, <code>forecast</code> and <code>verse</code> are for anyone and the rest are for admins. Keep <code>alert</code> for admins, or anyone could post to Public as the node.</li>
-          <li>Updating a node from before 1.7.0? The new commands stay off until you turn them on; the <a [href]="wiki + '/Admin-Commands#forecast'" target="_blank" rel="noopener">wiki shows how</a>.</li>
+          <li>Updating an older node? Commands added since, such as <code>internet</code> in 1.10, stay off until you turn them on; the <a [href]="wiki + '/Admin-Commands#who-may-run-what'" target="_blank" rel="noopener">wiki shows how</a>.</li>
           <li>How often one radio may send commands is limited, so nobody can tie up the node.</li>
         </ul>
       </div>

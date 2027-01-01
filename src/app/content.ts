@@ -1,4 +1,4 @@
-// Site copy and data, taken from the mesh-contingency README and wiki (1.7.0).
+// Site copy and data, taken from the mesh-contingency README and wiki (1.10.1).
 
 export const REPO_URL = 'https://github.com/DJSnitker/mesh-contingency';
 export const WIKI_URL = `${REPO_URL}/wiki`;
@@ -22,7 +22,7 @@ export const CHANNEL_DEMO: Exchange[] = [
 // An admin's direct messages with the node, from the wiki's Admin Commands page.
 export const ADMIN_DEMO: Exchange[] = [
   { from: 'me', text: 'help' },
-  { from: 'node', text: 'commands: help, alert, testalert, advert, status, wx, forecast, verse, shutdown. Send help <command> for usage' },
+  { from: 'node', text: 'commands: help, alert, testalert, advert, status, internet, wx, forecast, verse, shutdown. Send help <command> for usage' },
   { from: 'me', text: 'testalert' },
   { from: 'node', text: 'testalert: posted to Public; next weekly test Wed 5:00PM CST' },
   { from: 'me', text: 'alert Shelter open at First Baptist, 5th and Main' },
@@ -67,11 +67,21 @@ export const COMMANDS: Command[] = [
   {
     name: 'status',
     usage: 'status',
-    description: 'How the node is doing, in a message or two: the bot’s uptime; the radio’s model, uptime, battery and contacts; the alert channel; the counties watched and when the Weather Service last answered; the last and next weekly test; and the last flood advert.',
+    description: 'How the node is doing, in a message or two: the bot’s uptime; the radio’s model, uptime, battery and contacts; whether the internet is up; the alert channel; the counties watched and when the Weather Service last answered; the last and next weekly test; and the last flood advert.',
     demo: [
       { from: 'me', text: 'status' },
-      { from: 'node', text: 'status: up 2d 1h; radio Node (Heltec V3 v1.9); radio up 1d 2h; battery 4.05V; contacts 86/350; channel Public' },
-      { from: 'node', text: 'alerts 19 counties, checked 4m ago; last test 6d ago; next test Wed 5:00PM CST; last flood advert 30m ago' },
+      { from: 'node', text: 'status: up 2d 1h; radio Node (Heltec V3 v1.9); radio up 1d 2h; battery 4.05V; contacts 86/350; internet up' },
+      { from: 'node', text: 'channel Public; alerts 19 counties, checked 4m ago; last test 6d ago; next test Wed 5:00PM CST; last flood advert 30m ago' },
+    ],
+  },
+  {
+    name: 'internet',
+    usage: 'internet [reset]',
+    description: 'Checks the node’s internet connection now. internet reset takes the connection down and back up to try to fix it, then messages you how it went. The mesh keeps working meanwhile. The reset needs NetworkManager, which Raspberry Pi OS and most desktop Linux systems have, and a one-time step that’s in the wiki.',
+    demo: [
+      { from: 'me', text: 'internet reset' },
+      { from: 'node', text: 'internet: taking the connection down and back up; the result follows in a few minutes' },
+      { from: 'node', text: 'internet: reset wlan0; it\'s up' },
     ],
   },
   {
@@ -117,6 +127,12 @@ export const VERSE_DEMO: Exchange[] = [
   { from: 'node', text: 'Psalm 34:18 The LORD is near to the brokenhearted; He saves the contrite in spirit.' },
   { from: 'me', text: 'verse ps 46:1' },
   { from: 'node', text: 'Psalm 46:1 God is our refuge and strength, an ever-present help in times of trouble.' },
+];
+
+// What the node messages its admins by itself when its internet goes down, and when it's back.
+export const INTERNET_DEMO: Exchange[] = [
+  { from: 'node', text: 'internet: down (no connection). No NWS alerts until it\'s back. To try to fix it: internet reset' },
+  { from: 'node', text: 'internet: back up (was down for 2h 0m)' },
 ];
 
 export interface PostPart {
@@ -165,11 +181,11 @@ export const SAFEGUARDS: Safeguard[] = [
   },
   {
     title: 'Records stay on the node',
-    body: 'The node notes what it does, with names and command names, on its own computer.',
+    body: 'The node notes what it does, with names and command names, on its own computer. Team channels, if you set any up, are recorded in full there, in files only your account can read.',
   },
   {
     title: 'A console only for its computer',
-    body: 'The console opens only on the node’s own computer, not from the network or the mesh. Check-ins stay on that computer, and the records never say where anyone was.',
+    body: 'The console opens only on the node’s own computer, not from the network or the mesh. Check-ins stay on that computer, and the node’s log never says where anyone was. A team channel’s record does, when someone posts a position there.',
   },
 ];
 
@@ -180,7 +196,7 @@ export interface Guide {
   url: string;
 }
 
-// The wiki's pages for 1.7.0.
+// The wiki's pages for 1.10.1.
 export const GUIDES: Guide[] = [
   {
     icon: 'terminal',
@@ -197,13 +213,13 @@ export const GUIDES: Guide[] = [
   {
     icon: 'shield',
     title: 'Admin Commands',
-    body: 'alert, testalert, advert, status, shutdown and help, wx, forecast and verse for anyone, adding admins, and who may run what.',
+    body: 'alert, testalert, advert, status, internet, shutdown and help, wx, forecast and verse for anyone, adding admins, and who may run what.',
     url: `${WIKI_URL}/Admin-Commands`,
   },
   {
     icon: 'monitor',
     title: 'Console',
-    body: 'Messages, contacts, the node’s commands, the radio’s settings, and check-ins on a map, in a browser on the node’s computer.',
+    body: 'Messages, contacts, team channels, the node’s commands, the radio’s settings, and check-ins on a map, in a browser on the node’s computer.',
     url: `${WIKI_URL}/Console`,
   },
   {

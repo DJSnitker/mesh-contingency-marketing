@@ -48,6 +48,7 @@ import { SAFEGUARDS } from '../content';
           <li>Keep the node’s settings private to you: whoever can change them chooses the admins. The node warns if they aren’t.</li>
           <li>You can read the installer before running it; the wiki shows how.</li>
           <li>Updates never touch your settings or what the node remembers.</li>
+          <li>The names and notes you keep for contacts stay on that computer, and are never sent anywhere.</li>
         </ul>
       </div>
     </section>
@@ -60,7 +61,8 @@ import { SAFEGUARDS } from '../content';
           <p>
             The node’s automated messages either go to a channel or reply to a user’s message. Anything on
             a channel can be read by everyone on it: Public, which every MeshCore radio has, or a hashtag
-            channel anyone who knows its name can join. An admin’s <code>alert</code> goes to the alert
+            channel anyone who knows its name can join. A private channel, such as a team’s, is heard only by
+            radios with its key. An admin’s <code>alert</code> goes to the alert
             channel as typed, as the node.
           </p>
         </header>
